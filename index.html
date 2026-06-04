@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>শাবাবুল খায়ের জমশেরপুর সমাজ কল্যাণ সংস্থা</title>
+    <style>
+        :root {
+            --primary-color: #0b6623;
+            --secondary-color: #da1b23;
+            --gold: #ffc107;
+            --dark-blue: #0f172a;
+            --light-bg: #e0f7fa; 
+            --card-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: #1e293b;
+            line-height: 1.6;
+        }
+
+        /* Fixed Navigation */
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(8px);
+        }
+
+        .nav-container {
+            display: flex;
+            flex-direction: column;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 10px;
+        }
+
+        @media (min-width: 768px) {
+            .nav-container {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+                padding: 12px 20px;
+            }
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+
+        @media (min-width: 768px) {
+            .logo-area { margin-bottom: 0; }
+        }
+
+        /* ১০০% সিএসএস দিয়ে তৈরি নিখুঁত প্রফেশনাল লোগো */
+        .css-pro-logo {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: 3px solid var(--primary-color);
+            background: #ffffff;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            text-align: center;
+            line-height: 1.1;
+            flex-shrink: 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .logo-top-text {
+            font-size: 8px;
+            color: var(--secondary-color);
+            letter-spacing: 0.5px;
+            margin-bottom: 2px;
+        }
+
+        .logo-mid-text {
+            font-size: 13px;
+            color: var(--primary-color);
+            font-weight: 800;
+        }
+
+        .logo-bot-text {
+            font-size: 8px;
+            color: #555;
+            margin-top: 1px;
+        }
+
+        .logo-text h1 {
+            font-size: 1.1rem;
+            color: var(--primary-color);
+            font-weight: 800;
+        }
+
+        @media (min-width: 768px) {
+            .logo-text h1 { font-size: 1.3rem; }
+        }
+
+        .logo-text p {
+            font-size: 0.8rem;
+            color: var(--secondary-color);
+            font-weight: bold;
+        }
+
+        nav {
+            width: 100%;
+            overflow-x: auto;
+            white-space: nowrap;
+            -webkit-overflow-scrolling: touch;
+            padding-bottom: 5px;
+        }
+
+        @media (min-width: 768px) {
+            nav { width: auto; padding-bottom: 0; overflow: visible; }
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 8px;
+            align-items: center;
+        }
+
+        nav ul li a, .game-trigger-btn {
+            text-decoration: none;
+            color: #334155;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+            padding: 6px 12px;
+            border-radius: 20px;
+            background: #b2ebf2;
+            display: inline-block;
+            border: none;
+            cursor: pointer;
+        }
+
+        .game-trigger-btn {
+            background: linear-gradient(135deg, var(--secondary-color), #b91c1c);
+            color: white !important;
+            animation: pulse 2s infinite;
+            font-weight: 700;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(218, 27, 35, 0.4); }
+            70% { transform: scale(1.05); box-shadow: 0 0 0 10px rgba(218, 27, 35, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(218, 27, 35, 0); }
+        }
+
+        @media (min-width: 768px) {
+            nav ul li a, .game-trigger-btn {
+                font-size: 0.95rem;
+                padding: 8px 14px;
+            }
+        }
+
+        nav ul li a:hover {
+            color: white;
+            background-color: var(--primary-color);
+        }
+
+        /* Hero Segment */
+        .hero {
+            background: linear-gradient(135deg, rgba(11, 102, 35, 0.95), rgba(0, 96, 100, 0.9));
+            color: white;
+            text-align: center;
+            padding: 50px 20px;
+        }
+
+        .hero h2 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            color: var(--gold);
+        }
+
+        /* Layout Structure */
+        .main-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px;
+        }
+
+        .page-section {
+            background: white;
+            padding: 25px 20px;
+            border-radius: 16px;
+            box-shadow: var(--card-shadow);
+            margin-bottom: 30px;
+            border: 1px solid #b2ebf2;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            border-bottom: 2px solid #b2ebf2;
+            padding-bottom: 8px;
+        }
+
+        .plans-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 15px;
+        }
+
+        .plan-card {
+            background: #f4fbfb;
+            border-left: 5px solid var(--primary-color);
+            padding: 15px;
+            border-radius: 0 12px 12px 0;
+            border: 1px solid #e0f7fa;
+        }
+
+        .plan-card h4 { color: var(--dark-blue); margin-bottom: 5px; }
+
+        /* Quiz Styling */
+        .quiz-container {
+            background: #f4fbfb;
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid #b2ebf2;
+        }
+
+        .option-item {
+            background: white;
+            border: 1px solid #b2ebf2;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-weight: 500;
+        }
+
+        .option-item:hover {
+            border-color: var(--primary-color);
+            background: #e0f7fa;
+        }
+
+        /* প্রফেশনাল গেম মোডাল (Popup Console) */
+        .game-modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(15, 23, 42, 0.85);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(10px);
+            padding: 10px;
+        }
+
+        .game-console {
+            background: linear-gradient(145deg, #1e293b, #0f172a);
+            width: 100%;
+            max-width: 650px;
+            border-radius: 24px;
+            border: 2px solid #06b6d4;
+            box-shadow: 0 0 25px rgba(6, 182, 212, 0.4);
+            color: white;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .console-header {
+            background: #0f172a;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #334155;
+        }
+
+        .close-console {
+            background: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 5px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .console-body {
+            padding: 20px;
+            overflow-y: auto;
+            max-height: 80vh;
+        }
+
+        .game-hud-new {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid #334155;
+            border-radius: 16px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+
+        .hud-row-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .pro-wallet {
+            background: linear-gradient(135deg, #eab308, #ca8a04);
+            color: #0f172a;
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-weight: 800;
+            box-shadow: 0 4px 10px rgba(234, 179, 8, 0.3);
+        }
+
+        .grid-3x {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        .pro-stat-box {
+            background: #1e293b;
+            border: 1px solid #475569;
+            padding: 10px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .pro-stat-box span {
+            display: block;
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: #22d3ee;
+        }
+
+        /* গেমের গ্রাফিক্যাল ডিসপ্লে জোন */
+        .game-graphics-screen {
+            background: #022c22;
+            border: 2px solid #10b981;
+            border-radius: 16px;
+            min-height: 140px;
+            margin: 15px 0;
+            padding: 15px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-content: flex-start;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: inset 0 0 15px rgba(0,0,0,0.6);
+        }
+
+        .pro-shop-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        .pro-shop-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 10px;
+            text-align: center;
+            transition: all 0.2s;
+        }
+
+        .pro-shop-card:hover { background: rgba(255,255,255,0.08); border-color: #22d3ee; }
+
+        .pro-btn {
+            background: linear-gradient(135deg, #06b6d4, #0891b2);
+            color: white; border: none; width: 100%; padding: 8px;
+            border-radius: 8px; cursor: pointer; font-weight: bold; margin-top: 5px;
+        }
+
+        /* Helpdesk & Social Links */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 15px;
+        }
+
+        .contact-card { background: #fff9c4; padding: 15px; border-radius: 12px; }
+        .bkash-badge { background: #e2125d; color: white; padding: 2px 8px; border-radius: 4px; font-weight: bold; }
+        .social-flex { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 15px; }
+        .social-anchor { padding: 8px 16px; border-radius: 8px; text-decoration: none; color: white; font-weight: bold; }
+        .social-anchor.fb { background: #1877f2; }
+        .social-anchor.yt { background: #ff0000; }
+        .social-anchor.tk { background: #010101; }
+        footer { background: var(--dark-blue); color: #a5d6a7; padding: 20px; text-align: center; }
+    </style>
+</head>
+<body>
+
+    <!-- Top Menu Header Bar -->
+    <header>
+        <div class="nav-container">
+            <div class="logo-area">
+                <!-- ১০০% নিরাপদ সিএসএস চালিত লোগো স্ট্রাকচার -->
+                <div class="css-pro-logo">
+                    <div class="logo-top-text">আল খায়ের</div>
+                    <div class="logo-mid-text">শাবাবুল</div>
+                    <div class="logo-bot-text">খায়ের</div>
+                </div>
+                <div class="logo-text">
+                    <h1>শাবাবুল খায়ের জমশেরপুর সমাজ কল্যাণ সংস্থা</h1>
+                    <p>প্রতিষ্ঠা: ২০২৬ | রেজি নং: ৫১+ সদস্য</p>
+                </div>
+            </div>
+            <nav>
+                <ul>
+                    <li><button class="game-trigger-btn" onclick="openGameConsole()">গেম খেলুন 🎮</button></li>
+                    <li><a href="#home">হোম</a></li>
+                    <li><a href="#future-goals">ভবিষ্যৎ পরিকল্পনা</a></li>
+                    <li><a href="#quiz-zone">মেধা যাচাই</a></li>
+                    <li><a href="#contact-funding">যোগাযোগ</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Segment -->
+    <section class="hero" id="home">
+        <h2>ডিজিটাল সমাজ বিনির্মাণে একধাপ আগে</h2>
+        <p>জামশেরপুর গ্রামকে একটি মডেল গ্রামে রূপান্তর করতে সামাজিক উন্নয়ন ও পরিচ্ছন্নতা প্রজেক্ট নিয়ে নিয়োজিত আমাদের একঝাঁক তরুণ কর্মী।</p>
+    </section>
+
+    <!-- Container Grid View -->
+    <div class="main-wrapper">
+
+        <!-- Section: Strategic Future Plans Panel -->
+        <section class="page-section" id="future-goals">
+            <h2 class="section-title">🎯 আমাদের সুনির্দিষ্ট ভবিষ্যৎ পরিকল্পনা সমূহ</h2>
+            <div class="plans-grid">
+                <div class="plan-card"><h4>💡 গ্রাম আলোকিত করা</h4><p>জমশেরপুর গ্রামের প্রতিটি অন্ধকার রাস্তা ও গলিতে ল্যাম্পপোস্ট ও আধুনিক লাইٹنگ স্থাপন করা।</p></div>
+                <div class="plan-card"><h4>🤝 গরিব-দুঃখীদের সাহায্য</h4><p>অর্থনৈতিকভাবে পিছিয়ে পড়া পরিবারের সহায়তায় স্থায়ী তহবিল গঠন ও মৌলিক সামগ্রী বিতরণ।</p></div>
+                <div class="plan-card"><h4>🚫 মাদক মুক্ত সমাজ গঠন</h4><p>তরুণ সমাজকে মাদকের করাল গ্রাস থেকে বাঁচাতে সচেতনতামূলক সেমিনার ও ক্রীড়া প্রতিযোগিতা।</p></div>
+                <div class="plan-card"><h4>🧭 সদস্যদের সঠিক পথপ্রদর্শন</h4><p>সংস্থার সকল সদস্যদের নৈতিক ও ধর্মীয় মূল্যবোধের শিক্ষা দিয়ে স্বাবলম্বী হিসেবে গড়ে তোলা।</p></div>
+                <div class="plan-card"><h4>🕌 মসজিদ সমূহের পরিচ্ছন্নতা</h4><p>এলাকার আল্লাহর ঘর পবিত্র মসজিদগুলোর অভ্যন্তরীণ ও বাহ্যিক পরিবেশ নিয়মিত পরিচ্ছন্ন রাখা।</p></div>
+                <div class="plan-card"><h4>🤲 সাহায্যকারী ব্যক্তিকে সহযোগিতা</h4><p>যারা সমাজে নিঃসার্থভাবে অর্থ বা শ্রম দিয়ে ভালো কাজে সাহায্য করেন, তাদের আপদে-বিপদে পাশে দাঁড়ানো।</p></div>
+                <div class="plan-card"><h4>🌊 গ্রামের খাল পরিষ্কার প্রজেক্ট</h4><p>গ্রামের খালের আবর্জনা অপসারণ করা যাতে করে খালের পানি স্বাভাবিকভাবে চলাচল করতে পারে।</p></div>
+                <div class="plan-card"><h4>🛣️ গ্রামের রাস্তাঘাট মেরামত</h4><p>ক্ষতিগ্রস্ত ও কাঁচা রাস্তা সংস্কার ও মাটি ভরাট করার মাধ্যমে গ্রামীণ যাতায়াত ব্যবস্থা উন্নত করা।</p></div>
+            </div>
+        </section>
+
+        <!-- Section: Educational Quiz Zone -->
+        <section class="page-section" id="quiz-zone">
+            <h2 class="section-title">🧠 মেধা যাচাই সাধারণ জ্ঞান কুইজ</h2>
+            <div class="quiz-container">
+                <h3 id="target-question" style="font-size:1.1rem; color:var(--dark-blue); min-height:45px;">প্রশ্ন লোড হচ্ছে...</h3>
+                <div id="target-options"></div>
+                <p id="quiz-msg" style="margin-top:12px; font-weight:bold; padding: 10px; border-radius: 8px; text-align:center; display:none;"></p>
+            </div>
+        </section>
+
+        <!-- Dynamic Tycoon Game Modal Console -->
+        <div class="game-modal" id="tycoon-modal">
+            <div class="game-console">
+                <div class="console-header">
+                    <h2 style="font-size:1.2rem; color:#22d3ee; display:flex; align-items:center; gap:8px;">
+                        🕹️ জামশেরপুর টাইকুন (মডেল ভিলেজ প্রো)
+                    </h2>
+                    <button class="close-console" onclick="closeGameConsole()">বন্ধ করুন X</button>
+                </div>
+                
+                <div class="console-body">
+                    <div class="game-hud-new">
+                        <div class="hud-row-top">
+                            <span>📊 আপনার লাইভ স্কোরবোর্ড</span>
+                            <div class="pro-wallet">🪙 <span id="coin-hud-val">0</span> Coins</div>
+                        </div>
+                        <div class="grid-3x">
+                            <div class="pro-stat-box">💡 লাইট: <span id="count-light">0টি</span></div>
+                            <div class="pro-stat-box">🌲 গাছপালা: <span id="count-tree">0টি</span></div>
+                            <div class="pro-stat-box">🌊 খাল ড্রেজিং: <span id="count-canal">0%</span></div>
+                        </div>
+                        <div style="margin-top:10px; text-align:center; font-size:0.9rem; color:#a7f3d0;">
+                            ✨ মোট সামাজিক ইমপ্যাক্ট এক্সপি: <span id="count-health" style="font-weight:bold; color:#10b981;">0xp</span>
+                        </div>
+                    </div>
+
+                    <!-- গ্রাফিক্যাল ডিসপ্লে জোন -->
+                    <div class="game-graphics-screen" id="canvas-map">
+                        🏡 গ্রাউন্ড খালি আছে! প্রজেক্ট শুরু করুন...
+                    </div>
+
+                    <h3 style="font-size:0.9rem; color:#94a3b8; text-transform:uppercase; margin-bottom:8px; letter-spacing:1px;">🛒 ডেভেলপমেন্ট মার্কেটপ্লেস</h3>
+                    <div class="pro-shop-grid">
+                        <div class="pro-shop-card">
+                            <h5>স্ট্রিট লাইট 💡</h5>
+                            <p style="color:#eab308; font-weight:bold; font-size:0.85rem; margin:3px 0;">🪙 ৮ কয়েন</p>
+                            <button class="pro-btn" onclick="executePurchase('light', 8, '💡')">কিনুন</button>
+                        </div>
+                        <div class="pro-shop-card">
+                            <h5>গাছ রোপণ 🌲</h5>
+                            <p style="color:#eab308; font-weight:bold; font-size:0.85rem; margin:3px 0;">🪙 ৫ কয়েন</p>
+                            <button class="pro-btn" onclick="executePurchase('tree', 5, '🌲')">রোপণ</button>
+                        </div>
+                        <div class="pro-shop-card">
+                            <h5>খাল সংস্কার 🌊</h5>
+                            <p style="color:#eab308; font-weight:bold; font-size:0.85rem; margin:3px 0;">🪙 ৪ কয়েন</p>
+                            <button class="pro-btn" onclick="executePurchase('canal', 4, '💧')">পরিষ্কার</button>
+                        </div>
+                    </div>
+                    <p id="game-status-logs" style="margin-top:12px; font-size:0.85rem; text-align:center; font-weight:600; min-height:20px; color:#ef4444;"></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section: Contact & Funding Data Infrastructure -->
+        <section class="page-section" id="contact-funding">
+            <h2 class="section-title">📞 যোগাযোগ ও অনুদান তহবিল প্যানেল</h2>
+            <div class="contact-grid">
+                <div class="contact-card" style="background:#e0f2f1; border: 1px solid #b2ebf2;">
+                    <h3 style="color:var(--primary-color); margin-bottom:8px;">📩 সরাসরি যোগাযোগ</h3>
+                    <p><strong>মোবাইল ফোন:</strong> ০১৬২৩৬১৩২৯৯</p>
+                    <p><strong>ইমেইল:</strong> shababulkhairjamsherpursamajka@gmail.com</p>
+                </div>
+                <div class="contact-card">
+                    <span class="bkash-badge">bKash Personal</span>
+                    <h3 style="margin-top:5px;">💸 সামাজিক ফান্ড ও অনুদান</h3>
+                    <p style="font-size:1.3rem; font-weight:bold; color:#e2125d;">01854588448</p>
+                </div>
+            </div>
+
+            <div class="social-flex">
+                <a href="https://www.facebook.com/share/18KzEx7iSL/" target="_blank" class="social-anchor fb">ফেসবুক পেজ</a>
+                <a href="https://www.youtube.com/@ShababulKhairJamsherpurSamajka" target="_blank" class="social-anchor yt">ইউটিউব চ্যানেল</a>
+                <a href="https://tiktok.com/@shababul.khair.ja" target="_blank" class="social-anchor tk">টিকটক একাউন্ট</a>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>শাবাবুল খায়ের জমশেরপুর সমাজ কল্যাণ সংস্থা - ডিজিটাল ওয়েব পোর্টাল ২০২৬</p>
+    </footer>
+
+    <!-- System JavaScript Logic -->
+    <script>
+        let currentWalletCoins = 0;
+        let activeQuizIndex = 0;
+        
+        let totalLights = 0;
+        let totalTrees = 0;
+        let canalProgress = 0;
+        let totalImpactXp = 0;
+        let activeElementsArray = [];
+
+        const extendedQuizDatabase = [
+            { q: "শাবাবুল খায়ের জমশেরপুর সমাজ কল্যাণ সংস্থার বর্তমান সভাপতি কে?", opts: ["তানিম আহমেদ", "মাও: আব্দুল বাছিত সাহেব", "ক্বারি : খায়রুল ইসলাম", "জনাব মামুনুর রশিদ"], ans: 1 },
+            { q: "শাবাবুল খায়ের জমশেরপুর সমাজ কল্যাণ সংস্থার সদস্য সংখ্যা বর্তমানে কত?", opts: ["৩০+ জন", "৪০+ জন", "৪৫ জন", "৫১+ জন"], ans: 3 },
+            { q: "সংস্থার সম্মানিত কোষাধ্যক্ষ পদের দায়িত্বে কে নিয়োজিত আছেন?", opts: ["তানিম আহমেদ", "খায়রুল ইসলাম", "আব্দুল বাছিত", "মামুনুর রশিদ"], ans: 0 },
+            { q: "শাবাবুল খায়ের জমশেরপুর সমাজ কল্যাণ সংস্থাটি ইংরেজি কোন মাসে প্রতিষ্ঠা লাভ করে?", opts: ["মার্চ", "জানুয়ারি", "মে", "সেপ্টেম্বর"], ans: 1 },
+            { q: "সংস্থার বর্তমান রানিং সাধারণ সেক্রেটারি (সেক্রেটারি) কে?", opts: ["মাও: আব্দুল বাছিত", "তানিম আহমেদ", "ক্বারি : খায়রুল ইসলাম", "জনাব মামুনুর রশিদ"], ans: 2 },
+            { q: "শাবাবুল খায়ের জমশেরপুর সমাজ কল্যাণ সংস্থাটি কত সালে প্রতিষ্ঠা করা হয়েছিল?", opts: ["২০২৪ সালে", "২০২৫ সালে", "২০২৬ সালে", "২০২৭ সালে"], ans: 2 },
+            { q: "আমাদের ভবিষ্যৎ পরিকল্পনার অংশ হিসেবে কোন প্রাকৃতিক জলাশয়টি আবর্জনা মুক্ত করার সিদ্ধান্ত নেওয়া হয়েছে?", opts: ["গ্রামের নদী", "গ্রামের খাল", "হাতিয়া দীঘি", "সংস্থার পুকুর"], ans: 1 },
+            { q: "আমাদের ভবিষ্যৎ পরিকল্পনার অন্যতম প্রধান লক্ষ্য সমাজকে কী মুক্ত করা?", opts: ["দরিদ্র মুক্ত", "মাদক মুক্ত", "বেকার মুক্ত", "নিরক্ষর মুক্ত"], ans: 1 }
+        ];
+
+        function openGameConsole() {
+            document.getElementById("tycoon-modal").style.display = "flex";
+        }
+
+        function closeGameConsole() {
+            document.getElementById("tycoon-modal").style.display = "none";
+        }
+
+        function renderQuizModule() {
+            const msgBox = document.getElementById("quiz-msg");
+            msgBox.style.display = "none";
+
+            if (activeQuizIndex >= extendedQuizDatabase.length) {
+                document.getElementById("target-question").innerText = "🎉 অভিনন্দন! আপনি সবগুলো কুইজের সফল উত্তর দিয়েছেন।";
+                document.getElementById("target-options").innerHTML = `<button class='pro-btn' style='padding:12px; background:var(--primary-color);' onclick='resetQuizSession()'>কুইজ পুনরায় শুরু করুন</button>`;
+                return;
+            }
+
+            const activeQuizObj = extendedQuizDatabase[activeQuizIndex];
+            document.getElementById("target-question").innerText = `প্রশ্ন ${activeQuizIndex + 1}: ${activeQuizObj.q}`;
+            
+            const optionsDiv = document.getElementById("target-options");
+            optionsDiv.innerHTML = "";
+
+            activeQuizObj.opts.forEach((optText, optIdx) => {
+                const node = document.createElement("div");
+                node.className = "option-item";
+                node.innerText = optText;
+                node.onclick = () => verifyUserSelection(optIdx);
+                optionsDiv.appendChild(node);
+            });
+        }
+
+        function verifyUserSelection(chosenIdx) {
+            const activeQuizObj = extendedQuizDatabase[activeQuizIndex];
+            const msgBox = document.getElementById("quiz-msg");
+            msgBox.style.display = "block";
+
+            if (chosenIdx === activeQuizObj.ans) {
+                currentWalletCoins += 5; 
+                updateCoinInterfaces(); 
+                msgBox.style.color = "white";
+                msgBox.style.background = "#16a34a";
+                msgBox.innerText = "✓ চমৎকার! সঠিক উত্তর হয়েছে। ওয়ালেটে ৫ কয়েন যোগ হয়েছে।";
+            } else {
+                msgBox.style.color = "white";
+                msgBox.style.background = "var(--secondary-color)";
+                msgBox.innerText = `✗ ভুল উত্তর! সঠিক উত্তর: ${activeQuizObj.opts[activeQuizObj.ans]}`;
+            }
+
+            setTimeout(() => {
+                activeQuizIndex++;
+                renderQuizModule();
+            }, 2000);
+        }
+
+        function updateCoinInterfaces() {
+            document.getElementById("coin-hud-val").innerText = currentWalletCoins;
+        }
+
+        function resetQuizSession() {
+            activeQuizIndex = 0;
+            renderQuizModule();
+        }
+
+        function executePurchase(type, cost, graphicalEmoji) {
+            const statusLog = document.getElementById("game-status-logs");
+            
+            if (currentWalletCoins >= cost) {
+                currentWalletCoins -= cost;
+                updateCoinInterfaces();
+
+                if (type === 'light') {
+                    totalLights++; totalImpactXp += 30;
+                    document.getElementById("count-light").innerText = `${totalLights}টি`;
+                    statusLog.style.color = "#4ade80";
+                    statusLog.innerText = "💡 সফল প্রজেক্ট! রাস্তায় স্ট্রিট লাইট অন হয়েছে।";
+                } else if (type === 'tree') {
+                    totalTrees++; totalImpactXp += 20;
+                    document.getElementById("count-tree").innerText = `${totalTrees}টি`;
+                    statusLog.style.color = "#4ade80";
+                    statusLog.innerText = "🌲 সফল প্রজেক্ট! নতুন ১টি গাছ রোপণ করা হয়েছে।";
+                } else if (type === 'canal') {
+                    if(canalProgress < 100) {
+                        canalProgress += 20; totalImpactXp += 25;
+                        document.getElementById("count-canal").innerText = `${canalProgress}%`;
+                        statusLog.style.color = "#4ade80";
+                        statusLog.innerText = "🌊 সফল প্রজেক্ট! খাল সংস্কার প্রসেস ২০% এগিয়েছে।";
+                    } else {
+                        statusLog.style.color = "#fb923c"; statusLog.innerText = "🌊 খাল ইতিমধ্যে ১০০% পরিষ্কার সম্পন্ন হয়েছে!";
+                        currentWalletCoins += cost; updateCoinInterfaces(); return;
+                    }
+                }
+
+                activeElementsArray.push(graphicalEmoji);
+                refreshVisualSandboxCanvas();
+                document.getElementById("count-health").innerText = `${totalImpactXp}xp`;
+            } else {
+                statusLog.style.color = "#f87171";
+                statusLog.innerText = "❌ পর্যাপ্ত কয়েন নেই! কুইজের সঠিক উত্তর দিয়ে ব্যালেন্স বাড়িয়ে নিন।";
+            }
+        }
+
+        function refreshVisualSandboxCanvas() {
+            const canvas = document.getElementById("canvas-map");
+            if (activeElementsArray.length === 0) {
+                canvas.innerText = "🏡 গ্রাউন্ড খালি আছে! প্রজেক্ট শুরু করুন...";
+            } else {
+                canvas.innerText = "🏡 " + activeElementsArray.join(" ");
+            }
+        }
+
+        window.onload = function() {
+            renderQuizModule();
+            updateCoinInterfaces();
+        };
+    </script>
+</body>
+</html>
